@@ -1,0 +1,97 @@
+erDiagram
+    DEPARTMENTS {
+        int id PK
+        varchar name
+        text description
+        int manager_id FK
+        timestamp created_at
+        timestamp updated_at
+    }
+    
+    SHIFTS {
+        int id PK
+        varchar name
+        time start_time
+        time end_time
+        int break_duration
+        decimal hourly_rate
+        boolean is_active
+        timestamp created_at
+        timestamp updated_at
+    }
+    
+    EMPLOYEES {
+        int id PK
+        varchar employee_code UK
+        varchar full_name
+        varchar email UK
+        varchar phone
+        text address
+        date date_of_birth
+        date hire_date
+        varchar position
+        int department_id FK
+        int shift_id FK
+        decimal base_salary
+        enum status
+        timestamp created_at
+        timestamp updated_at
+    }
+    
+    ATTENDANCE {
+        int id PK
+        int employee_id FK
+        date attendance_date
+        time check_in_time
+        time check_out_time
+        time break_start
+        time break_end
+        decimal total_hours
+        decimal overtime_hours
+        enum status
+        text notes
+        timestamp created_at
+        timestamp updated_at
+    }
+    
+    SALARY {
+        int id PK
+        int employee_id FK
+        int salary_month
+        int salary_year
+        decimal base_salary
+        decimal total_hours
+        decimal overtime_hours
+        decimal hourly_rate
+        decimal overtime_rate
+        decimal gross_salary
+        decimal allowance
+        decimal bonus
+        decimal deduction
+        decimal net_salary
+        enum status
+        timestamp created_at
+        timestamp updated_at
+    }
+    
+    SALARY_PAYMENTS {
+        int id PK
+        int salary_id FK
+        date payment_date
+        enum payment_method
+        decimal amount
+        varchar transaction_reference
+        text notes
+        int created_by FK
+        timestamp created_at
+        timestamp updated_at
+    }
+    
+    %% Relationships
+    DEPARTMENTS ||--o{ EMPLOYEES : "belongs to"
+    DEPARTMENTS ||--o| EMPLOYEES : "managed by"
+    SHIFTS ||--o{ EMPLOYEES : "works in"
+    EMPLOYEES ||--o{ ATTENDANCE : "has"
+    EMPLOYEES ||--o{ SALARY : "receives"
+    EMPLOYEES ||--o{ SALARY_PAYMENTS : "created by"
+    SALARY ||--o{ SALARY_PAYMENTS : "paid through"
